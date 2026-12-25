@@ -72,7 +72,6 @@ if ls */gradlew >/dev/null 2>&1; then L=security/android; inst android/skills 7f
 if find . -maxdepth 4 -name '*.ino' | grep -q . && d=$(getdir Erablitek/esp32-arduino-development 8540c24b06170c2bbcffa624fc89ad9b20ee373a SKILL.md references templates); then
   E="$HOME/.claude/skills/esp32-arduino-development"; rm -rf "$E"; mkdir -p "$E"; cp -r "$d/SKILL.md" "$d/references" "$d/templates" "$E/"; rm -rf "$d"; fi
 if grep -qs ocrmypdf */CLAUDE.md; then (apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tesseract-ocr ghostscript) >/dev/null 2>&1; uv tool install -q ocrmypdf==16.13.0; fi
-command -v bsdtar >/dev/null || { apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libarchive-tools; } >/dev/null 2>&1 || echo "setup: bsdtar failed"  # opens RAR and 7z uploads
 mkdir -p ~/.local/bin ~/.claude/skills ~/.claude/claude-setup
 cp "$HERE/library.tsv" ~/.claude/claude-setup/ && cp "$HERE/bin/get-skill" ~/.local/bin/ && chmod +x ~/.local/bin/get-skill  # skill library
 for n in $(awk -F'\t' 'NR>1 && $5=="always" {print $1}' "$HERE/library.tsv"); do get-skill "$n" >/dev/null || echo "setup: $n failed"; done

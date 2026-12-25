@@ -36,7 +36,6 @@ Always:
 - humanizer (blader/humanizer@772ddef, from library.tsv): rewrite AI-sounding English so it reads like a person wrote it.
 - teardown (elvarofficial/teardown@a91262a, from library.tsv): a real machine as an interactive 3D page people can take apart, with an
   optional video. Here: npm install in its folder, skip npx playwright install, and set CHROMIUM=/opt/pw-browsers/chromium.
-- bsdtar (apt libarchive-tools, latest): opens RAR and 7z uploads (bsdtar -xf FILE).
 - cad-models skill (this repo) and CadQuery 2.8.0 in ~/.venvs/cad, run with cad-python: 3D parts and enclosures as STEP and STL.
 - motion-stack skill (this repo): animated React sites with GSAP, Lenis and React Bits.
 
