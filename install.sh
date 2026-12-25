@@ -64,13 +64,7 @@ if find . -maxdepth 4 -name '*.ino' | grep -q . && d=$(getdir Erablitek/esp32-ar
   E="$HOME/.claude/skills/esp32-arduino-development"; rm -rf "$E"; mkdir -p "$E"; cp -r "$d/SKILL.md" "$d/references" "$d/templates" "$E/"; rm -rf "$d"; fi
 if grep -qs ocrmypdf */CLAUDE.md; then (apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tesseract-ocr ghostscript) >/dev/null 2>&1; uv tool install -q ocrmypdf==16.13.0; fi
 mkdir -p ~/.local/bin ~/.claude/skills
-grep -qs '^# Cloud notes$' ~/.claude/CLAUDE.md || cat >> ~/.claude/CLAUDE.md <<'NOTES'
-
-# Cloud notes
-- Run HyperFrames as NODE_USE_ENV_PROXY=1 npx hyperframes, or its downloads fail.
-- Skills, plugins and tools for every cloud session are installed by install.sh in github.com/biotarek/claude-setup (public: never put secrets there).
-  The Default environment's setup script runs it pinned to one commit. To add one: scan it, edit install.sh, push, then update that commit.
-NOTES
+grep -qs '^# Cloud notes$' ~/.claude/CLAUDE.md || { echo; cat "$HERE/claude-notes.md"; echo; cat "$HERE/CATALOG.md"; } >> ~/.claude/CLAUDE.md  # rules and catalog for Claude
 uv venv -q --python 3.12 "$HOME/.venvs/cad" && uv pip install -q --python "$HOME/.venvs/cad/bin/python" cadquery==2.8.0 || echo "setup: cadquery failed"
 printf '#!/bin/sh\nexec %s "$@"\n' "$HOME/.venvs/cad/bin/python" > "$HOME/.local/bin/cad-python" && chmod +x "$HOME/.local/bin/cad-python"
 for s in "$HERE"/skills/*/; do put "${s%/}"; done  # our own skills, kept in this repo
