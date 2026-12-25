@@ -26,6 +26,7 @@ claude plugin marketplace add addyosmani/agent-skills >/dev/null; claude plugin 
 SKIP=" brainstorming docx doc minimax-docx pdf minimax-pdf pptx slides pptx-generator taste-skill taste-skill-v1 gpt-tasteskill "
 SKIP+=" frontend-design frontend-skill soft-skill redesign-skill image-to-code-skill agent-browser full-page-screenshot "
 SKIP+=" artifacts-builder web-artifacts-builder plan-design-review copywriting research-decision-room pr-feedback-quality-gate brand-extract od-next-media-inputs library-curator ui-ux-pro-max "
+SKIP+=" impeccable-design-polish "  # the impeccable plugin below is the original
 if d=$(getdir nexu-io/open-design e427ad965595382fa3ba25ce172b1d7f732458d0 skills); then
   for s in "$d"/skills/*/; do b=$(basename "$s"); [ -f "$s/SKILL.md" ] || continue; [[ "$SKIP" == *" $b "* ]] && continue
     n=$(sed -n 's/^name: *//p' "$s/SKILL.md" | head -1 | tr -d "\"'\r"); n=${n:-$b}
@@ -43,6 +44,14 @@ claude mcp add --scope user chrome-devtools -- chrome-devtools-mcp --headless --
 G="$(npm root -g)/chrome-devtools-mcp/skills"; for s in a11y-debugging cookie-debugging debug-optimize-lcp memory-leak-debugging troubleshooting; do put "$G/$s"; done
 P=~/.claude/vendor/ponytail; touch ~/.claude/.ponytail-statusline-nudged; if d=$(getdir DietrichGebert/ponytail ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10 .claude-plugin hooks skills); then
   rm -rf "$P"; mkdir -p "${P%/*}" && mv "$d" "$P" && claude plugin marketplace add "$P" >/dev/null && claude plugin install ponytail@ponytail >/dev/null || echo "setup: ponytail failed"; fi
+npm install -g claude-video-vision@1.4.0 >/dev/null 2>&1 || echo "setup: claude-video-vision server failed"
+V=~/.claude/vendor/claude-video-vision; N=/opt/node24/bin/node; [ -x $N ] || N=node  # its MCP server needs Node 24
+if d=$(getdir jordanrendric/claude-video-vision 4a4f99016f249a24018cd19b66531ebbcd58024b .claude-plugin skills commands agents); then rm -rf "$V"; mkdir -p "${V%/*}" && mv "$d" "$V" &&
+  printf '{"claude-video-vision":{"command":"%s","args":["%s/claude-video-vision/dist/index.js"]}}\n' "$N" "$(npm root -g)" > "$V/.mcp.json" &&
+  claude plugin marketplace add "$V" >/dev/null && claude plugin install claude-video-vision@claude-video-vision >/dev/null || echo "setup: claude-video-vision failed"; else echo "setup: claude-video-vision failed"; fi
+I=~/.claude/vendor/impeccable; if d=$(getdir pbakaus/impeccable dfc1d237aa85aace4f0a0b5d3dfd14a41626803a .claude-plugin plugin); then rm -rf "$I"; mkdir -p "${I%/*}" && mv "$d" "$I" &&
+  claude plugin marketplace add "$I" >/dev/null && claude plugin install impeccable@impeccable >/dev/null || echo "setup: impeccable failed"
+  sh "$I/plugin/skills/impeccable/scripts/impeccable" engine-probe >/dev/null 2>&1 || echo "setup: impeccable engine failed"; else echo "setup: impeccable failed"; fi
 inst aklofas/kicad-happy 6b9767e19979cdef91631573753b1547efdbeab9 skills/kicad skills/jlcpcb
 inst heygen-com/hyperframes 3eb71f5abbad0334efc2f4a69bee4ba500933570 skills/{hyperframes,hyperframes-cli,hyperframes-registry,media-use,reverse-any-video,style-sampling}  # HyperFrames v0.10.69
 if d=$(getdir firebase/agent-skills 99954a30898bb5ddc8152ee10e124dc3b4106bf7 skills); then for s in basics auth-basics firestore security-rules-auditor; do

@@ -14,7 +14,8 @@ Always:
   image and video generation, GSAP, Figma. Skipped there on purpose (duplicates of other skills, or not useful here):
   brainstorming docx doc minimax-docx pdf minimax-pdf pptx slides pptx-generator taste-skill taste-skill-v1 gpt-tasteskill frontend-design
   frontend-skill soft-skill redesign-skill image-to-code-skill agent-browser full-page-screenshot artifacts-builder web-artifacts-builder
-  plan-design-review copywriting research-decision-room pr-feedback-quality-gate brand-extract od-next-media-inputs library-curator ui-ux-pro-max.
+  plan-design-review copywriting research-decision-room pr-feedback-quality-gate brand-extract od-next-media-inputs library-curator ui-ux-pro-max
+  impeccable-design-polish.
 - context7 plugin (upstash/context7, latest) and context7-mcp skill (@8dc5615): current library docs. Key: network secret for mcp.context7.com.
 - 21st plugin and 21st-magic MCP (21st-dev/magic-mcp, latest): UI components. Key: network secret for 21st.dev.
 - graphify 0.9.108 (PyPI graphifyy) and its skill: knowledge graphs.
@@ -27,6 +28,11 @@ Always:
   reverse-any-video style-sampling. The environment sets HYPERFRAMES_NO_TELEMETRY=1 and allows static.heygen.ai.
 - Firebase skills (firebase/agent-skills@99954a3): firebase-basics firebase-auth-basics firebase-firestore
   firebase-security-rules-auditor firestore-rules-creation.
+- claude-video-vision plugin (jordanrendric/claude-video-vision@4a4f990, server 1.4.0 on Node 24): watch a video as frames
+  (watch-video command). Audio needs GEMINI_API_KEY; its local whisper models come from huggingface.co, which is not allowed here,
+  so call video_watch with skip_audio when there is no key.
+- impeccable plugin (pbakaus/impeccable@dfc1d23): design, critique, audit and polish a frontend (/impeccable audit, polish, ...),
+  with quick checks on UI edits. Replaces open-design's impeccable-design-polish, which is skipped.
 - humanizer (blader/humanizer@772ddef, from library.tsv): rewrite AI-sounding English so it reads like a person wrote it.
 - teardown (elvarofficial/teardown@a91262a, from library.tsv): a real machine as an interactive 3D page people can take apart, with an
   optional video. Here: npm install in its folder, skip npx playwright install, and set CHROMIUM=/opt/pw-browsers/chromium.
@@ -49,8 +55,14 @@ On demand: vetted and pinned in library.tsv, installed only when a task needs th
 - factory: a factory or production line as a live 3D miniature in one HTML page.
 - marketingskills: 53 marketing skills (CRO, copywriting, SEO, ads, email, launch). Install only the ones needed:
   get-skill marketingskills SKILL... (ad-creative and marketing-psychology are already installed from open-design).
+- motion-skills: 10 motion graphics and video skills (explainer, animated charts and infographics, lower thirds, b-roll for
+  talking-head videos, Remotion, canvas animation, art direction). Install only the ones needed: get-skill motion-skills SKILL...
 
-Left out on purpose: tinycharts (PolyForm Noncommercial license, so not for company work).
+Left out on purpose:
+- tinycharts: PolyForm Noncommercial license, so not for company work.
+- greensock/gsap-skills: already installed; the gsap-* skills from open-design are the official ones at the same commit.
+- claude-mem: its memory stays on the machine, and every cloud session starts on a new one. Its cloud sync is a paid outside
+  service that would receive all session activity, and it summarizes every tool call with Claude, using the plan's limits.
 
 Not from this repo: the other plugins and skills in a session (for example superpowers, canva, brightdata, small-business,
 and Anthropic's own skills) are synced from the user's claude.ai account.
