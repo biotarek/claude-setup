@@ -1,0 +1,21 @@
+#!/bin/bash
+# Installs a skill from the claude-setup library (library.tsv) into ~/.claude/skills, at its pinned commit.
+#   get-skill                  list the library
+#   get-skill NAME             install NAME; for a collection, list its skills
+#   get-skill NAME SKILL...    install those skills from the collection NAME
+# A skill already in ~/.claude/skills is left as it is (delete its folder first to replace it).
+set -uo pipefail
+LIB="${GET_SKILL_LIBRARY:-$HOME/.claude/claude-setup/library.tsv}"; DST="$HOME/.claude/skills"
+if [ $# -eq 0 ]; then awk -F'\t' 'NR>1 {printf "%-16s %-9s %s\n", $1, $5, $6}' "$LIB"; exit 0; fi
+row=$(awk -F'\t' -v n="$1" 'NR>1 && $1==n' "$LIB"); shift
+[ -n "$row" ] || { echo "get-skill: not in the library ($LIB)" >&2; exit 1; }
+IFS=$'\t' read -r name repo commit path when what <<<"$row"
+for s in "$@"; do [[ "$s" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "get-skill: bad skill name: $s" >&2; exit 1; }; done
+d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
+{ git -C "$d" init -q && git -C "$d" fetch -q --depth 1 "https://github.com/$repo" "$commit" && git -C "$d" checkout -q FETCH_HEAD; } ||
+  { echo "get-skill: could not fetch $repo at $commit" >&2; exit 1; }
+rm -rf "$d/.git"; src="$d/$path"; mkdir -p "$DST"
+add() { if [ -e "$DST/$2" ]; then echo "already installed, left as is: $2"; else cp -r "$1" "$DST/$2" && echo "installed $2"; fi; }
+if [ -f "$src/SKILL.md" ]; then add "$src" "$name"
+elif [ $# -eq 0 ]; then echo "$name is a collection; install what you need with: get-skill $name SKILL..."; ls "$src"
+else for s in "$@"; do [ -f "$src/$s/SKILL.md" ] || { echo "get-skill: $name has no skill $s" >&2; exit 1; }; add "$src/$s" "$s"; done; fi

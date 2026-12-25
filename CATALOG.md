@@ -27,6 +27,9 @@ Always:
   reverse-any-video style-sampling. The environment sets HYPERFRAMES_NO_TELEMETRY=1 and allows static.heygen.ai.
 - Firebase skills (firebase/agent-skills@99954a3): firebase-basics firebase-auth-basics firebase-firestore
   firebase-security-rules-auditor firestore-rules-creation.
+- humanizer (blader/humanizer@772ddef, from library.tsv): rewrite AI-sounding English so it reads like a person wrote it.
+- teardown (elvarofficial/teardown@a91262a, from library.tsv): a real machine as an interactive 3D page people can take apart, with an
+  optional video. Here: npm install in its folder, skip npx playwright install, and set CHROMIUM=/opt/pw-browsers/chromium.
 - cad-models skill (this repo) and CadQuery 2.8.0 in ~/.venvs/cad, run with cad-python: 3D parts and enclosures as STEP and STL.
 - motion-stack skill (this repo): animated React sites with GSAP, Lenis and React Bits.
 
@@ -38,6 +41,16 @@ Only when a repo in the session needs them:
   and the Android SDK in /opt/android-sdk (platform 36, build-tools 36.0.0, platform-tools).
 - *.ino files: esp32-arduino-development (Erablitek/esp32-arduino-development@8540c24).
 - A CLAUDE.md that mentions ocrmypdf: tesseract-ocr and ghostscript (apt), ocrmypdf 16.13.0.
+
+On demand: vetted and pinned in library.tsv, installed only when a task needs them. get-skill lists them; get-skill NAME installs one.
+- anatomy: detailed, interactive isometric figures that explain a technical idea as a physical object.
+- anima: sourced, interactive figures of anatomy, physiology, pharmacology, cells and molecules.
+- seecode: animated, explorable diagrams in 45 types (flowchart, architecture, sequence, state, gantt, org chart) from a JSON spec.
+- factory: a factory or production line as a live 3D miniature in one HTML page.
+- marketingskills: 53 marketing skills (CRO, copywriting, SEO, ads, email, launch). Install only the ones needed:
+  get-skill marketingskills SKILL... (ad-creative and marketing-psychology are already installed from open-design).
+
+Left out on purpose: tinycharts (PolyForm Noncommercial license, so not for company work).
 
 Not from this repo: the other plugins and skills in a session (for example superpowers, canva, brightdata, small-business,
 and Anthropic's own skills) are synced from the user's claude.ai account.
