@@ -24,6 +24,7 @@ Always:
   memory-leak-debugging troubleshooting.
 - ponytail plugin (DietrichGebert/ponytail@ebd8654).
 - kicad and jlcpcb skills (aklofas/kicad-happy@6b9767e): PCB design in KiCad and ordering from JLCPCB.
+- ngspice (apt, latest): circuit simulator. The kicad skill runs its SPICE checks with it.
 - HyperFrames v0.10.69 skills (heygen-com/hyperframes@3eb71f5): hyperframes hyperframes-cli hyperframes-registry media-use
   reverse-any-video style-sampling. The environment sets HYPERFRAMES_NO_TELEMETRY=1 and allows static.heygen.ai.
 - Firebase skills (firebase/agent-skills@99954a3): firebase-basics firebase-auth-basics firebase-firestore
