@@ -46,7 +46,9 @@ Only when a repo in the session needs them:
 - gradlew: android-cli android-permissions-security android-intent-security migrate-xml-views-to-jetpack-compose (android/skills@7f7b217),
   android-design (allexp1/android-design@e479db9), android-compose-design (NI3singh/android-compose-design-skill@9a9f6c4),
   and the Android SDK in /opt/android-sdk (platform 36, build-tools 36.0.0, platform-tools).
-- *.ino files: esp32-arduino-development (Erablitek/esp32-arduino-development@8540c24).
+- *.ino files: esp32-arduino-development (Erablitek/esp32-arduino-development@8540c24) and arduino-cli 1.6.1 (downloads.arduino.cc).
+  The ESP32 core is not preinstalled (1.2 GB download, 7.8 GB on disk, about a minute). Before the first compile run:
+  arduino-cli core update-index && arduino-cli core install esp32:esp32@3.3.12
 - A CLAUDE.md that mentions ocrmypdf: tesseract-ocr and ghostscript (apt), ocrmypdf 16.13.0.
 
 On demand: vetted and pinned in library.tsv, installed only when a task needs them. get-skill lists them; get-skill NAME installs one.

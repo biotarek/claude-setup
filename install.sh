@@ -71,6 +71,9 @@ if ls */gradlew >/dev/null 2>&1; then L=security/android; inst android/skills 7f
   for g in */gradlew; do [ -f "${g%gradlew}local.properties" ] || echo "sdk.dir=$A" > "${g%gradlew}local.properties"; done; fi
 if find . -maxdepth 4 -name '*.ino' | grep -q . && d=$(getdir Erablitek/esp32-arduino-development 8540c24b06170c2bbcffa624fc89ad9b20ee373a SKILL.md references templates); then
   E="$HOME/.claude/skills/esp32-arduino-development"; rm -rf "$E"; mkdir -p "$E"; cp -r "$d/SKILL.md" "$d/references" "$d/templates" "$E/"; rm -rf "$d"; fi
+if find . -maxdepth 4 -name '*.ino' | grep -q . && ! command -v arduino-cli >/dev/null; then Z=/tmp/arduino-cli.tgz; mkdir -p ~/.local/bin  # without the ESP32 core (1.2 GB)
+  curl -fsSL -o $Z https://downloads.arduino.cc/arduino-cli/arduino-cli_1.6.1_Linux_64bit.tar.gz && echo "dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4  $Z" | sha256sum -c --quiet - &&
+    tar -xzf $Z -C ~/.local/bin arduino-cli || echo "setup: arduino-cli failed"; rm -f $Z; fi
 if grep -qs ocrmypdf */CLAUDE.md; then (apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tesseract-ocr ghostscript) >/dev/null 2>&1; uv tool install -q ocrmypdf==16.13.0; fi
 command -v ngspice >/dev/null || { apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ngspice; } >/dev/null 2>&1 || echo "setup: ngspice failed"  # SPICE for the kicad skill
 mkdir -p ~/.local/bin ~/.claude/skills ~/.claude/claude-setup
