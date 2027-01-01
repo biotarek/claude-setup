@@ -37,6 +37,9 @@ Always:
 - humanizer (blader/humanizer@772ddef, from library.tsv): rewrite AI-sounding English so it reads like a person wrote it.
 - teardown (elvarofficial/teardown@a91262a, from library.tsv): a real machine as an interactive 3D page people can take apart, with an
   optional video. Here: npm install in its folder, skip npx playwright install, and set CHROMIUM=/opt/pw-browsers/chromium.
+- Video finishing skills (iamaanahmad/agents-video-editing-skills@263d96d, from library.tsv): ffmpeg-essentials audio-mixing
+  captions-subtitles video-qa platform-export. Whisper transcription in captions-subtitles needs a model download from a host
+  that is not allowed here; captions written from a known script work.
 - cad-models skill (this repo) and CadQuery 2.8.0 in ~/.venvs/cad, run with cad-python: 3D parts and enclosures as STEP and STL.
 - motion-stack skill (this repo): animated React sites with GSAP, Lenis and React Bits.
 
@@ -60,10 +63,17 @@ On demand: vetted and pinned in library.tsv, installed only when a task needs th
   get-skill marketingskills SKILL... (ad-creative and marketing-psychology are already installed from open-design).
 - motion-skills: 10 motion graphics and video skills (explainer, animated charts and infographics, lower thirds, b-roll for
   talking-head videos, Remotion, canvas animation, art direction). Install only the ones needed: get-skill motion-skills SKILL...
+- motion-design-craft: motion rules for video (durations, easing, read time for on-screen text, beat grids).
+- accessibility-audit, code-review-web, content-and-copy, brand-identity (rampstackco/claude-skills@9d281db): a full WCAG audit,
+  a web code review with Next.js notes, website copy, and a brand identity system.
+- doc-coauthoring (anthropics/skills): a guided workflow for writing docs, proposals and specs together.
+- resumeskills: 22 career skills (CV, cover letter, LinkedIn, interview prep, job-post match, portfolio case study, salary).
+  Install only the ones needed: get-skill resumeskills SKILL...
 
 Left out on purpose:
 - tinycharts: PolyForm Noncommercial license, so not for company work.
 - greensock/gsap-skills: already installed; the gsap-* skills from open-design are the official ones at the same commit.
+- hyperframes-html-video (agents-video-editing-skills): the official hyperframes skills above cover it.
 - claude-mem: its memory stays on the machine, and every cloud session starts on a new one. Its cloud sync is a paid outside
   service that would receive all session activity, and it summarizes every tool call with Claude, using the plan's limits.
 
